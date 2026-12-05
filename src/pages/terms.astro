@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t } from '../i18n';
+import { resolvePageSeo } from '../config/seo';
+import { getPageSeoEntry } from '../config/pageSeo';
+import LegalPage from '../components/LegalPage.astro';
+import { breadcrumbSchema, organizationSchema, webPageSchema } from '../utils/schema';
+
+const content = t.legalPages.terms;
+const seo = resolvePageSeo('/terms/');
+const seoEntry = getPageSeoEntry('/terms/');
+const pageH1 = seoEntry?.h1 ?? content.title;
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  jsonLd={[
+    organizationSchema(),
+    webPageSchema({
+      name: pageH1,
+      description: seo.description,
+      url: '/terms/',
+    }),
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Terms & Conditions', path: '/terms/' },
+    ]),
+  ]}
+>
+  <LegalPage
+    title={pageH1}
+    description={content.description}
+    breadcrumbLabel="Terms & Conditions"
+    sections={content.sections}
+  />
+</BaseLayout>

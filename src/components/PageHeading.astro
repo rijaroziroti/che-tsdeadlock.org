@@ -1,0 +1,21 @@
+---
+import { splitPageHeading } from '../utils/pageHeading';
+
+interface Props {
+  title: string;
+  id?: string;
+  /** hero = homepage; page = route headers; article = blog/forum posts; compact = checkout & tight layouts */
+  variant?: 'hero' | 'page' | 'article' | 'compact';
+  class?: string;
+}
+
+const { title, id, variant = 'page', class: className } = Astro.props;
+const { primary, secondary } = splitPageHeading(title);
+---
+
+<div
+  class:list={['page-heading', variant !== 'page' && `page-heading--${variant}`, className]}
+>
+  <h1 id={id} class="page-heading__primary">{primary}</h1>
+  {secondary ? <h2 class="page-heading__secondary">{secondary}</h2> : null}
+</div>

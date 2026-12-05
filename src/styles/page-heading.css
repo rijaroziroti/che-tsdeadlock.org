@@ -1,0 +1,123 @@
+/* Two-line page titles — white H1 + primary H2 (reference: WAR ZONE CHEATS / ESP, AIMBOT & RADAR) */
+
+.page-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  max-width: 100%;
+}
+
+.page-heading__primary,
+.page-heading__secondary {
+  margin: 0;
+  font-family: var(--font-heading, ui-sans-serif, system-ui, sans-serif);
+  font-weight: 800;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.page-heading__primary {
+  font-size: clamp(2rem, 4.6vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  color: var(--foreground);
+}
+
+.page-heading__secondary {
+  font-size: clamp(1.5rem, 3.5vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+}
+
+/* Homepage hero — largest scale */
+.page-heading--hero .page-heading__primary {
+  font-size: clamp(2.25rem, 5.2vw, 3.5rem);
+  letter-spacing: 0.07em;
+}
+
+.page-heading--hero .page-heading__secondary {
+  font-size: clamp(1.65rem, 4vw, 2.65rem);
+  letter-spacing: 0.09em;
+}
+
+.page-heading--home .page-heading__primary,
+.page-heading--home .page-heading__secondary {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  /* balance splits “ESP,” onto its own short line — use normal wrap */
+  text-wrap: pretty;
+}
+
+.page-heading--home.page-heading--hero {
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 100%;
+}
+
+.page-heading--home .page-heading__primary {
+  font-weight: 800;
+  max-width: 100%;
+}
+
+.page-heading.page-heading--hero.page-heading--home .page-heading__secondary {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  width: 100%;
+  max-width: 100%;
+  text-wrap: pretty;
+  white-space: normal;
+  /* Fits in hero text column so “radar” is not clipped by the carousel */
+  font-size: clamp(1.25rem, 2.85vw, 2.05rem);
+}
+
+/* Blog / forum article */
+.page-heading--article .page-heading__primary {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  letter-spacing: 0.05em;
+}
+
+.page-heading--article .page-heading__secondary {
+  font-size: clamp(1.35rem, 3vw, 1.95rem);
+  letter-spacing: 0.07em;
+}
+
+/* Checkout & product detail strip */
+.page-heading--compact .page-heading__primary {
+  font-size: clamp(1.5rem, 3.2vw, 2rem);
+  letter-spacing: 0.05em;
+}
+
+.page-heading--compact .page-heading__secondary {
+  font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+  letter-spacing: 0.06em;
+}
+
+/* In-page section H2s share the accent line typography */
+h2.section-header__title,
+.section-header__section-title {
+  margin: 0;
+  font-family: var(--font-heading, ui-sans-serif, system-ui, sans-serif);
+  font-size: clamp(1.35rem, 2.8vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--primary);
+}
+
+.section-header__display-title {
+  margin: 0;
+  font-family: var(--font-heading, ui-sans-serif, system-ui, sans-serif);
+  font-size: clamp(1.75rem, 3.8vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  text-wrap: balance;
+  color: var(--foreground);
+}

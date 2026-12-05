@@ -1,0 +1,38 @@
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Disallow: /go/
+Disallow: /404.html
+Disallow: /404/
+
+# LLM / AI crawler policy: https://cheatsdeadlock.org/llms.txt
+
+User-agent: GPTBot
+Allow: /
+Disallow: /go/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /go/
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /go/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /go/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /go/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /go/
+
+User-agent: Bytespider
+Allow: /
+Disallow: /go/
+
+Sitemap: https://cheatsdeadlock.org/sitemap-index.xml

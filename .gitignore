@@ -1,0 +1,63 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# environment variables
+.env
+.env.production
+config/seo.local.env
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# wrangler local state
+.wrangler/
+.dev.vars*
+
+# local IDE / agent (omit from course submissions)
+.cursor/
+
+# Accidental nested extract of this repo
+che-tsdeadlock.org-main/
+
+# Other-game reference clones — never submit inside this repo
+source-hacksapex/
+hacksapex-shallow/
+h-cksapex.net1-main/
+h-cksapex.net-main/
+che-tsmw4.net-main/
+buyche-tscs2.net-main/
+buyr6che-ts.net-main/
+buyr6cheats.net-main/
+buyt-rkovcheats.net-main/
+buywarzonecheats.net-main/
+h-cksrobrun.net1-main/
+h-cksrobrun.net2-main/
+h-cksrobrun-temp/
+h-cksvalorant.net-main/
+h-cksapex-work/
+lolche-ts.net-main/
+che-tsarcraiders.com/
+warthunder-cheats.com/
+
+# Generated at build (finalize-sitemap.mjs) — optional in git
+public/sitemap-index.xml
+public/sitemap.xml
+public/sitemap-pages.xml
+public/sitemap-blog.xml
+public/sitemap-forum.xml
+public/sitemap-0.xml

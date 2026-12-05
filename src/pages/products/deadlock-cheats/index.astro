@@ -1,0 +1,133 @@
+---
+import '../../../styles/product-cheat-page.css';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { productHub, productPages } from '../../../data/products';
+import { resolvePageSeo } from '../../../config/seo';
+import { getPageSeoEntry } from '../../../config/pageSeo';
+import { breadcrumbSchema, itemListSchema, webPageSchema } from '../../../utils/schema';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import CatalogCard from '../../../components/CatalogCard.astro';
+import ProductHubCompare from '../../../components/ProductHubCompare.astro';
+import ProductHubToolkit from '../../../components/ProductHubToolkit.astro';
+import { productPath } from '../../../utils/path';
+import { cheatTierIcons, productCategoryIcons } from '../../../data/sectionIcons';
+import PageHeading from '../../../components/PageHeading.astro';
+import type { ProductPage } from '../../../data/products';
+import type { IconName } from '../../../components/icons/types';
+
+const seo = resolvePageSeo('/products/deadlock-cheats/');
+const seoEntry = getPageSeoEntry('/products/deadlock-cheats/');
+const hubH1 = seoEntry?.h1 ?? 'Buy Deadlock Cheats: Spoofer, Skin & Cloud DMA';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Products', path: productHub.path },
+];
+
+const hubCardOrder = ['lite', 'pro', 'hwid-spoofer', 'unlock-all', 'ugc', 'cloud-dma'] as const;
+
+const hubProducts = hubCardOrder
+  .map((slug) => productPages.find((p) => p.slug === slug))
+  .filter((p): p is ProductPage => p != null);
+
+function hubCardIcon(product: ProductPage): IconName {
+  if (product.kind === 'tier') {
+    return (cheatTierIcons[product.name] ?? 'crosshair') as IconName;
+  }
+  return (productCategoryIcons[product.category ?? ''] ?? 'package') as IconName;
+}
+
+function hubCardLabel(product: ProductPage): string {
+  if (product.slug === 'lite') return 'Awareness';
+  if (product.slug === 'pro') return 'Aim assist';
+  return product.category ?? 'Utility';
+}
+
+function hubShortTitle(product: ProductPage): string {
+  const titles: Record<string, string> = {
+    lite: 'Lite',
+    pro: 'Pro',
+    'hwid-spoofer': 'HWID Spoofer',
+    'unlock-all': 'Skin Changer',
+    ugc: 'UGC',
+    'cloud-dma': 'Cloud DMA',
+  };
+  return titles[product.slug] ?? product.name;
+}
+
+const hubBuyLabels: Record<string, string> = {
+  'hwid-spoofer': 'Get Spoofer',
+  lite: 'Get access',
+  pro: 'Get access',
+  'unlock-all': 'Checkout',
+  ugc: 'Get access',
+  'cloud-dma': 'Get access',
+};
+
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  jsonLd={[
+    webPageSchema({
+      name: hubH1,
+      description: seo.description,
+      url: '/products/deadlock-cheats/',
+    }),
+    breadcrumbSchema(breadcrumbs),
+    itemListSchema(
+      productPages.map((product) => ({
+        name: product.title,
+        url: productPath(product.slug),
+      })),
+    ),
+  ]}
+>
+  <section class="products-hub-page py-8 md:py-12">
+    <div class="mx-auto max-w-6xl px-5">
+      <Breadcrumbs items={breadcrumbs} />
+
+      <header class="products-hub__hero products-hub__hero--ref products-hub__hero--centered mt-6">
+        <PageHeading title={hubH1} variant="page" class="page-heading--products-hub" />
+        <p class="products-hub__hero-lede mx-auto mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
+          Buy Deadlock cheats with Lite wallhack and radar ESP or Pro humanized aim—same combat checkout. HWID Spoofer, UGC, Skin
+          Changer and Cloud DMA (DMA vs external) each use separate checkout.
+        </p>
+        <p class="products-hub__hero-note mt-3 text-sm font-medium text-muted-foreground">
+          Lite and Pro share one combat checkout · Spoofer, UGC, Skin Changer and Cloud DMA each use their own checkout
+        </p>
+      </header>
+
+      <div class="products-hub__grid products-hub__grid--unified products-hub__grid--3x2 mt-10 md:mt-14">
+          {
+            hubProducts.map((product) => (
+              <CatalogCard
+                class="catalog-card--carousel catalog-card--storefront catalog-card--hub h-full"
+                layout="hub"
+                label={hubCardLabel(product)}
+                shortTitle={hubShortTitle(product)}
+                title={product.title}
+                summary={product.desc}
+                href={productPath(product.slug)}
+                buyUrl={product.buyUrl}
+                features={product.features}
+                more={product.more}
+                icon={hubCardIcon(product)}
+                badge={product.kind === 'tier' ? undefined : product.badge}
+                variant={product.variant}
+                buyLabel={hubBuyLabels[product.slug] ?? 'Get access'}
+                openLabel="Details →"
+                showViewButton
+              />
+            ))
+          }
+      </div>
+
+      <ProductHubToolkit class="mt-14 md:mt-16" />
+
+      <ProductHubCompare class="mt-14 md:mt-16" />
+
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,67 @@
+{
+  "market": "global_english",
+  "updated": "2026-12-04",
+  "game_note": "Deadlock (2025) PC — VAC + VAC. Deadlock branding = this game, not 2026 Valve MW.",
+  "p1": [
+    {
+      "keyword": "Steam cheats",
+      "url": "/products/deadlock-cheats/lite/",
+      "intent": "commercial"
+    },
+    {
+      "keyword": "deadlock 2d radar",
+      "url": "/products/deadlock-cheats/lite/",
+      "intent": "commercial"
+    },
+    {
+      "keyword": "deadlock ranked esp",
+      "url": "/blog/deadlock-esp-explained/",
+      "intent": "informational"
+    },
+    {
+      "keyword": "deadlock triggerbot settings",
+      "url": "/blog/script/",
+      "intent": "informational"
+    },
+    {
+      "keyword": "deadlock dma cheats",
+      "url": "/products/deadlock-cheats/cloud-dma/",
+      "intent": "commercial"
+    },
+    {
+      "keyword": "deadlock dma vs external",
+      "url": "/products/deadlock-cheats/cloud-dma/",
+      "intent": "commercial",
+      "note": "Indexed product page; partner checkout on CTA"
+    },
+    {
+      "keyword": "VAC deadlock cheats",
+      "url": "/status/",
+      "intent": "informational"
+    },
+    {
+      "keyword": "vac deadlock",
+      "url": "/faq/",
+      "intent": "informational"
+    },
+    {
+      "keyword": "cheap deadlock cheats",
+      "url": "/products/deadlock-cheats/",
+      "intent": "commercial"
+    }
+  ],
+  "p2": [
+    "aimbot vs esp vs wallhack",
+    "deadlock cheats",
+    "deadlock wallhack chams",
+    "external deadlock cheat",
+    "closet cheat deadlock"
+  ],
+  "gsc_checklist": [
+    "Add property https://cheatsdeadlock.org",
+    "Submit sitemap-index.xml",
+    "After 14 days, export top 50 queries",
+    "Compare queries to docs/seo-inventory.csv h1 column",
+    "Log mismatches in keyword-p1-tracker.md or a sheet"
+  ]
+}

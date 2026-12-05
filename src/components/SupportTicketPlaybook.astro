@@ -1,0 +1,52 @@
+---
+import { t } from '../i18n';
+
+const playbook = t.support.ticketPlaybook;
+---
+
+<div class="support-playbook" data-support-playbook>
+  <header class="support-playbook__header">
+    <p class="support-playbook__eyebrow">{playbook.eyebrow}</p>
+    <h2 class="support-playbook__title">{playbook.title}</h2>
+    <p class="support-playbook__lede">{playbook.subtitle}</p>
+  </header>
+
+  <nav class="support-playbook__pills" data-support-playbook-tabs aria-label="Ticket playbook topics">
+    {
+      playbook.tabs.map((tab, index) => (
+        <a
+          href={`#support-playbook-panel-${tab.id}`}
+          id={`support-playbook-tab-${tab.id}`}
+          class:list={['support-playbook__pill', { 'is-active': index === 0 }]}
+          data-support-playbook-tab={tab.id}
+        >
+          {tab.label}
+        </a>
+      ))
+    }
+  </nav>
+
+  <div class="support-playbook__panels">
+    {
+      playbook.tabs.map((tab) => (
+        <article
+          id={`support-playbook-panel-${tab.id}`}
+          class="support-playbook__panel support-playbook__panel--row"
+          data-support-playbook-content={tab.id}
+        >
+          <div class="support-playbook__panel-head">
+            <span class="support-playbook__num" aria-hidden="true">
+              {tab.num}
+            </span>
+            <h3 class="support-playbook__panel-title">{tab.label}</h3>
+          </div>
+          <ol class="support-playbook__steps">
+            {tab.steps.map((step) => (
+              <li set:html={step} />
+            ))}
+          </ol>
+        </article>
+      ))
+    }
+  </div>
+</div>

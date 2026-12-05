@@ -1,0 +1,53 @@
+---
+import PageHeading from './PageHeading.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  desc?: string;
+  titleId?: string;
+  centered?: boolean;
+  wide?: boolean;
+  /** Prefer a single H1 per page — use h2 for secondary section headers. */
+  headingLevel?: 'h1' | 'h2';
+  /** Product detail sections: large foreground title (reference storefront). */
+  titleStyle?: 'default' | 'display';
+  class?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  desc,
+  titleId,
+  centered = false,
+  wide = false,
+  headingLevel = 'h1',
+  titleStyle = 'default',
+  class: className,
+} = Astro.props;
+const HeadingTag = headingLevel;
+const sectionTitleClass =
+  titleStyle === 'display' ? 'section-header__display-title' : 'section-header__section-title';
+---
+
+<header
+  class:list={[
+    'section-header space-y-0',
+    wide && 'section-header--wide',
+    centered && 'mx-auto text-center',
+    className,
+  ]}
+>
+  <p class="section-header__eyebrow">{eyebrow}</p>
+  {
+    headingLevel === 'h1' ? (
+      <PageHeading title={title} id={titleId} variant="page" />
+    ) : (
+      <HeadingTag id={titleId} class={sectionTitleClass}>
+        {title}
+      </HeadingTag>
+    )
+  }
+  {desc ? <p class="section-header__subtitle">{desc}</p> : null}
+</header>

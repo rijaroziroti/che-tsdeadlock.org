@@ -1,0 +1,66 @@
+---
+import type { ProductPage } from '../../data/products';
+import { Badge } from '@/components/starwind/badge';
+import Icon from '../icons/Icon.astro';
+import PageHeading from '../PageHeading.astro';
+
+interface Props {
+  product: ProductPage;
+  heading?: string;
+  class?: string;
+}
+
+const { product, heading, class: className } = Astro.props;
+const pageHeading = heading?.trim() || product.title;
+const statusLabel = /available|online/i.test(product.badge) ? 'Status-checked build' : product.badge;
+---
+
+<header class:list={['product-detail-header space-y-3', className]}>
+  <div class="product-detail-header__badges flex flex-wrap items-center gap-1.5">
+    {
+      product.category && (
+        <Badge tone="primary" appearance="outline" size="sm" class="gap-1">
+          <Icon name="package" size={12} />
+          {product.category}
+        </Badge>
+      )
+    }
+  {
+    product.tier && (
+      <Badge tone="primary" appearance="outline" size="sm" class="gap-1">
+        <Icon name="crosshair" size={12} />
+        {product.tier}
+      </Badge>
+    )
+  }
+    {
+      product.kind === 'tier' && (
+        <Badge tone="primary" appearance="outline" size="sm" class="gap-1 uppercase tracking-wide">
+          Deadlock cheats
+        </Badge>
+      )
+    }
+    <Badge tone="primary" appearance="outline" size="sm" class="gap-1">
+      <Icon name="compatSteam" size={12} />
+      Deadlock PC
+    </Badge>
+    <Badge tone="success" appearance="soft" size="sm" class="gap-1">
+      <Icon name="shieldCheck" size={12} />
+      {statusLabel}
+    </Badge>
+    {product.variant === 'popular' && (
+      <Badge tone="primary" appearance="solid" size="sm" class="gap-1">
+        <Icon name="zap" size={12} />
+        Popular
+      </Badge>
+    )}
+    {product.variant === 'limited' && (
+      <Badge tone="warning" appearance="outline" size="sm" class="gap-1">
+        <Icon name="alert" size={12} />
+        Limited
+      </Badge>
+    )}
+  </div>
+  <PageHeading title={pageHeading} variant="compact" />
+  <p class="text-base leading-relaxed text-muted-foreground md:text-lg">{product.subtitle || product.desc}</p>
+</header>

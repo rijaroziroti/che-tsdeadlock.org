@@ -1,0 +1,38 @@
+---
+import '../styles/product-cheat-page.css';
+import { t } from '../i18n';
+import { getPageSeoEntry } from '../config/pageSeo';
+import { cheatPages } from '../data/products';
+import { cheatTierIcons } from '../data/sectionIcons';
+import SectionHeader from './SectionHeader.astro';
+import CatalogCard from './CatalogCard.astro';
+import { productPath } from '../utils/path';
+
+const s = t.cheats;
+const productsHubH1 =
+  getPageSeoEntry('/products/deadlock-cheats/')?.h1 ?? 'Buy Deadlock Cheats — Compare Lite ESP & Pro Aimbot';
+---
+
+<section id="cheats" class="border-y border-border bg-muted/20 py-16 md:py-24" aria-labelledby="cheats-title">
+  <div class="mx-auto max-w-6xl px-5">
+    <SectionHeader eyebrow={s.eyebrow} title={productsHubH1} desc={s.subtitle} titleId="cheats-title" headingLevel="h2" />
+
+    <div class="products-hub__grid mt-12">
+      {cheatPages.map((cheat) => (
+        <CatalogCard
+          class="catalog-card--carousel catalog-card--storefront h-full"
+          label={cheat.tier ?? cheat.name}
+          title={cheat.title}
+          href={productPath(cheat.slug)}
+          buyUrl={cheat.buyUrl}
+          features={cheat.features}
+          more={cheat.more}
+          icon={cheatTierIcons[cheat.name] ?? 'crosshair'}
+          badge={cheat.badge}
+          variant={cheat.variant}
+          maxFeatures={5}
+        />
+      ))}
+    </div>
+  </div>
+</section>

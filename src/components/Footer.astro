@@ -1,0 +1,144 @@
+---
+import '../styles/site-footer.css';
+import { t } from '../i18n';
+import SiteEmblem from './SiteEmblem.astro';
+import { checkoutPath } from '../config/checkout';
+import { externalLinkProps } from '../utils/externalLink';
+import { getSeoContextLinks } from '../config/seoContextLinks';
+import { Separator } from '@/components/starwind/separator';
+import { Button } from '@/components/starwind/button';
+
+interface Props {
+  pathname?: string;
+}
+
+const { pathname = '/' } = Astro.props;
+const f = t.footer;
+const checkout = checkoutPath('deadlock');
+const checkoutAttrs = externalLinkProps(checkout);
+
+const hideExploreCard = /^\/(forum|reviews|faq)(\/|$)/.test(pathname);
+const contextSeoLinks = getSeoContextLinks(pathname).slice(0, 4);
+
+function linkAttrs(link: (typeof f.shopLinks)[number]) {
+  return link.scrollTarget ? { 'data-scroll-target': link.scrollTarget } : {};
+}
+---
+
+<footer class="site-footer border-t border-border py-14 md:py-16">
+  <div class="mx-auto max-w-6xl px-5">
+    {
+      !hideExploreCard && (
+        <section class="site-footer__explore mb-10 md:mb-12" aria-labelledby="footer-explore-title">
+          <div class="site-footer__explore-card">
+            <h2 id="footer-explore-title" class="site-footer__explore-title text-foreground">
+              {f.exploreTitle}
+            </h2>
+            <div class="site-footer__explore-grid grid sm:grid-cols-2">
+              <ul class="site-footer__explore-list space-y-2.5">
+                {f.exploreLinksLeft.map((link) => (
+                  <li>
+                    <a href={link.href} class="text-sm font-medium text-primary hover:underline" {...linkAttrs(link)}>
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <ul class="site-footer__explore-list space-y-2.5">
+                {f.exploreLinksRight.map((link) => (
+                  <li>
+                    <a href={link.href} class="text-sm font-medium text-primary hover:underline" {...linkAttrs(link)}>
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Button
+              as="a"
+              href={checkout}
+              variant="primary"
+              size="lg"
+              class="site-footer__checkout rounded-full px-8"
+              {...checkoutAttrs}
+            >
+              {f.checkoutCta}
+            </Button>
+          </div>
+        </section>
+      )
+    }
+
+    <div class="site-footer__columns grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="space-y-4">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2.5 font-[family-name:var(--font-heading)]"
+          aria-label={t.ui.homeAria}
+        >
+          <SiteEmblem size="lg" decorative loading="eager" />
+          <span class="site-footer__brand-name" aria-hidden="true">
+            Deadlock <span class="text-primary">Cheats</span>
+          </span>
+        </a>
+        <p class="text-sm leading-relaxed text-muted-foreground">{f.tagline}</p>
+      </div>
+
+      <nav aria-label={f.shop}>
+        <p class="site-footer__col-heading">{f.shop}</p>
+        <ul class="site-footer__col-links space-y-1">
+          {f.shopLinks.map((link) => (
+            <li>
+              <a href={link.href} {...linkAttrs(link)}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label={f.support}>
+        <p class="site-footer__col-heading">{f.support}</p>
+        <ul class="site-footer__col-links space-y-1">
+          {f.supportLinks.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label={f.legal}>
+        <p class="site-footer__col-heading">{f.legal}</p>
+        <ul class="site-footer__col-links space-y-1">
+          {f.legalLinks.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    {
+      contextSeoLinks.length > 0 && (
+        <nav class="mt-8" aria-label="Related guides on this topic">
+          <ul class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
+            {contextSeoLinks.map((item) => (
+              <li>
+                <a href={item.href} class="hover:text-primary hover:underline">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+
+    <Separator class="my-8 opacity-60" />
+    <p class="text-left text-sm text-muted-foreground">
+      &copy; {new Date().getFullYear()} {t.site.name} · {t.site.domain}
+    </p>
+  </div>
+</footer>

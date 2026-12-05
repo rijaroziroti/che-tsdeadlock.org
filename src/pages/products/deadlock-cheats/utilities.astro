@@ -1,0 +1,146 @@
+---
+import '../../../styles/product-cheat-page.css';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { productHub, productPages } from '../../../data/products';
+import { resolvePageSeo } from '../../../config/seo';
+import { getPageSeoEntry } from '../../../config/pageSeo';
+import PageHeading from '../../../components/PageHeading.astro';
+import { breadcrumbSchema, itemListSchema, webPageSchema } from '../../../utils/schema';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { productPath } from '../../../utils/path';
+import { Button } from '@/components/starwind/button';
+import { Prose } from '@/components/starwind/prose';
+import { checkoutPath } from '../../../config/checkout';
+import { externalLinkProps } from '../../../utils/externalLink';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/starwind/card';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/starwind/table';
+
+const utilities = productPages.filter((p) => p.kind === 'utility');
+const seo = resolvePageSeo('/products/deadlock-cheats/utilities/');
+const seoEntry = getPageSeoEntry('/products/deadlock-cheats/utilities/');
+const utilitiesH1 = seoEntry?.h1 ?? 'Deadlock Cheat Utilities — HWID, UGC & Skin Changer';
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Products', path: productHub.path },
+  { name: 'Compare utilities', path: '/products/deadlock-cheats/utilities/' },
+];
+
+const checkout = checkoutPath('deadlock');
+const checkoutAttrs = externalLinkProps(checkout);
+
+const utilityUseCases: Record<string, string> = {
+  'hwid-spoofer': 'New PC or hardware flag after a ban—reset how your machine appears before a new account.',
+  ugc: 'Structured appeal and account recovery workflows when access is restricted.',
+  'unlock-all': 'Local cosmetic preview and hero builds without unlocking every Deadlock cosmetic locally.',
+};
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  jsonLd={[
+    webPageSchema({
+      name: utilitiesH1,
+      description: seo.description,
+      url: '/products/deadlock-cheats/utilities/',
+    }),
+    breadcrumbSchema(breadcrumbs),
+    itemListSchema(
+      utilities.map((product) => ({
+        name: product.title,
+        url: productPath(product.slug),
+      })),
+    ),
+  ]}
+>
+  <section class="py-8 md:py-12">
+    <div class="mx-auto max-w-6xl px-5">
+      <Breadcrumbs items={breadcrumbs} />
+
+      <header class="mt-6 max-w-3xl space-y-3">
+        <PageHeading title={utilitiesH1} variant="page" />
+        <p class="text-lg text-muted-foreground">
+          Cheat utility comparison for PC—match HWID Spoofer or UGC recovery to your ban or appeal goal before checkout.
+          For Hero build preview and Unlock All, see the{' '}
+          <a href="/products/deadlock-cheats/unlock-all/" class="text-primary underline-offset-2 hover:underline">Unlock All product page</a>.
+        </p>
+      </header>
+
+      <Prose class="mt-8 max-w-none text-muted-foreground">
+        <h2>When to buy HWID Spoofer or UGC instead of an access plan</h2>
+        <p>
+          HWID Spoofer helps when anti-cheat flagged your machine. UGC tools organize appeals when Deadlock account or VAC
+          access is restricted. Cosmetic previews live on the{' '}
+          <a href="/products/deadlock-cheats/unlock-all/">Unlock All / Hero build preview</a> page. Combat access (combat and utility listings)
+          are on the <a href={productHub.path}>products hub</a> when you need ESP or script.
+        </p>
+        <h3>How checkout works</h3>
+        <p>
+          Open a utility product page for screenshots and requirements, then use Get access on that page for secure
+          checkout. Need combat modules too? Compare the <a href="/products/deadlock-cheats/pro/">Pro</a> or read{' '}
+          <a href="/blog/deadlock-cheats-features/">the features guide</a> before you buy.
+        </p>
+      </Prose>
+
+      <div class="mt-10 rounded-lg border border-border" tabindex="0" aria-label="Utility comparison">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Utility</TableHead>
+              <TableHead>Best for</TableHead>
+              <TableHead>Product page</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {utilities.map((product) => (
+              <TableRow>
+                <TableCell class="font-medium">{product.title}</TableCell>
+                <TableCell class="text-muted-foreground">{utilityUseCases[product.slug] ?? product.desc}</TableCell>
+                <TableCell>
+                  <a href={productPath(product.slug)} class="text-primary hover:underline">
+                    View {product.category ?? 'details'}
+                  </a>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+
+      <ul class="mt-10 space-y-4">
+        {utilities.map((product) => (
+          <li>
+            <Card>
+              <CardHeader>
+                <CardTitle class="text-lg normal-case">
+                  <a href={productPath(product.slug)} class="hover:text-primary">{product.title}</a>
+                </CardTitle>
+              </CardHeader>
+              <CardContent class="space-y-2 text-sm text-muted-foreground">
+                <p>{product.desc}</p>
+                <p>
+                  <strong class="text-foreground">Includes:</strong>{' '}
+                  {product.features.slice(0, 4).join(' · ')}
+                  {product.more > 0 ? ` · +${product.more} more` : ''}
+                </p>
+              </CardContent>
+            </Card>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-10 flex flex-wrap gap-3">
+        <Button as="a" href={checkout} variant="primary" {...checkoutAttrs}>Get access</Button>
+        <Button as="a" href={productHub.path} variant="outline">Back to products</Button>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>

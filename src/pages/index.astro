@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import FeaturesSection from '../components/FeaturesSection.astro';
+import WhySetupSection from '../components/WhySetupSection.astro';
+import ProductsSection from '../components/ProductsSection.astro';
+import ContentSections from '../components/ContentSections.astro';
+import { resolvePageSeo } from '../config/seo';
+import { getPageSeoEntry } from '../config/pageSeo';
+import { HOME_HERO_H1 } from '../config/homeCopy';
+import { faqAnswerPlainText, faqPageSchema, organizationSchema, webPageSchema, websiteSchema } from '../utils/schema';
+import { getLandingFaqs } from '../data/faq';
+import { HERO_CAROUSEL_SLIDES } from '../config/media';
+import { defaultWebpSrc, HERO_IMAGE_WIDTHS } from '../utils/responsiveImage';
+
+const heroPreloadSrc = HERO_CAROUSEL_SLIDES[0]?.src
+  ? defaultWebpSrc(HERO_CAROUSEL_SLIDES[0].src, HERO_IMAGE_WIDTHS)
+  : '';
+const seo = resolvePageSeo('/');
+const homeSeo = getPageSeoEntry('/');
+const homeFaqs = getLandingFaqs();
+const heroH1 = homeSeo?.h1 ?? HOME_HERO_H1;
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  jsonLd={[
+    websiteSchema(),
+    organizationSchema(),
+    webPageSchema({
+      name: heroH1,
+      description: seo.description,
+      url: '/',
+    }),
+    faqPageSchema(
+      homeFaqs.map((f, i) => ({
+        num: String(i + 1).padStart(2, '0'),
+        q: f.q,
+        a: faqAnswerPlainText(f.a, f.aHtml),
+      })),
+    ),
+  ]}
+>
+  <Fragment slot="head">
+    {heroPreloadSrc ? (
+      <link rel="preload" as="image" href={heroPreloadSrc} type="image/webp" fetchpriority="high" />
+    ) : null}
+  </Fragment>
+  <HeroSection heroTitle={heroH1} />
+  <FeaturesSection />
+  <ProductsSection />
+  <WhySetupSection />
+  <ContentSections />
+</BaseLayout>

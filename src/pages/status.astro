@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import { Prose } from '@/components/starwind/prose';
+import { Button } from '@/components/starwind/button';
+import Icon from '../components/icons/Icon.astro';
+import { resolvePageSeo } from '../config/seo';
+import { getPageSeoEntry } from '../config/pageSeo';
+import { breadcrumbSchema, organizationSchema, webPageSchema } from '../utils/schema';
+import { STATUS_MODULES, type StatusLevel } from '../data/statusModules';
+import { DISCORD_URL } from '../config/site';
+import { externalLinkProps } from '../utils/externalLink';
+
+const seo = resolvePageSeo('/status/');
+const seoEntry = getPageSeoEntry('/status/');
+const h1 = seoEntry?.h1 ?? 'Deadlock Cheat Status — ESP & Aimbot Online Today?';
+
+const statusLabel: Record<StatusLevel, string> = {
+  online: 'Online',
+  updating: 'Updating',
+  maintenance: 'Maintenance',
+};
+
+const statusClass: Record<StatusLevel, string> = {
+  online: 'status-pill--online',
+  updating: 'status-pill--updating',
+  maintenance: 'status-pill--maintenance',
+};
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  jsonLd={[
+    organizationSchema(),
+    webPageSchema({ name: h1, description: seo.description, url: '/status/' }),
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Cheat status', path: '/status/' },
+    ]),
+  ]}
+>
+  <div class="mx-auto max-w-6xl px-5 py-8 md:py-12">
+    <Breadcrumbs items={[
+      { name: 'Home', path: '/' },
+      { name: 'Cheat status', path: '/status/' },
+    ]} />
+    <SectionHeader eyebrow="Live status" title={h1} desc={seo.description} class="max-w-3xl" />
+
+    <p class="mt-4 text-sm text-muted-foreground">
+      These labels reflect our last tested build. Nothing stays patch-ready forever.
+      After a Deadlock game patch, confirm in Support <strong>#status</strong> before you queue.
+    </p>
+    <p class="mt-3 max-w-3xl text-sm text-muted-foreground">
+      “Online” or “undetected” here means we published a loader build for that tier—not permanent immunity from VAC, reports, or account bans.
+      Read <a href="/blog/loader-update-habits/" class="text-primary hover:underline">anti-cheat, reports, and undetected labels</a> before you buy.
+    </p>
+
+    <div class="status-table-wrap mt-8 overflow-x-auto rounded-2xl border border-border">
+      <table class="status-table w-full min-w-[36rem] text-left text-sm">
+        <caption class="sr-only">Deadlock cheat module status by product</caption>
+        <thead>
+          <tr class="border-b border-border bg-muted/40">
+            <th scope="col" class="px-4 py-3 font-semibold">Module</th>
+            <th scope="col" class="px-4 py-3 font-semibold">Access</th>
+            <th scope="col" class="px-4 py-3 font-semibold">Status</th>
+            <th scope="col" class="hidden px-4 py-3 font-semibold sm:table-cell">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            STATUS_MODULES.map((row) => (
+              <tr class="border-b border-border/80 last:border-0">
+                <td class="px-4 py-3 font-medium">{row.name}</td>
+                <td class="px-4 py-3 text-muted-foreground">{row.tiers}</td>
+                <td class="px-4 py-3">
+                  <span class:list={['status-pill', statusClass[row.status]]}>
+                    <Icon name={row.status === 'online' ? 'circleCheck' : 'refresh'} size={14} class="shrink-0" />
+                    {statusLabel[row.status]}
+                  </span>
+                </td>
+                <td class="hidden px-4 py-3 text-muted-foreground sm:table-cell">{row.note}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <Prose class="mt-10 max-w-3xl">
+      <h2>When status is yellow or red</h2>
+      <p>
+        If status is yellow or red, stop using the old loader. Pull the build from your buyer portal, load a
+        conservative preset, and run one private server or practice lobby match before matchmaking.
+      </p>
+      <p>
+        Step-by-step: <a href="/blog/security-patch/">Security patch day checklist</a>.
+        Steam VAC won't start? See <a href="/blog/security-error/">failed to initialize</a>.
+        First purchase: <a href="/blog/use-codes/">post-checkout setup</a>.
+      </p>
+    </Prose>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <Button as="a" href="/blog/security-patch/" variant="default" class="rounded-xl">
+        Patch day checklist
+      </Button>
+      <Button as="a" href="/support/" variant="outline" class="rounded-xl">
+        Loader support
+      </Button>
+      <Button as="a" href={DISCORD_URL} {...externalLinkProps(DISCORD_URL)} variant="outline" class="rounded-xl">
+        status channel
+      </Button>
+    </div>
+
+  </div>
+</BaseLayout>
+
+<style>
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 9999px;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .status-pill--online {
+    background: color-mix(in oklch, var(--primary) 18%, transparent);
+    color: var(--primary);
+  }
+  .status-pill--updating {
+    background: color-mix(in oklch, #eab308 22%, transparent);
+    color: #fbbf24;
+  }
+  .status-pill--maintenance {
+    background: color-mix(in oklch, var(--muted-foreground) 20%, transparent);
+    color: var(--muted-foreground);
+  }
+</style>

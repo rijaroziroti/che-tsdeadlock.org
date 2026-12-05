@@ -1,0 +1,112 @@
+---
+import type { ProductPage } from '../../data/products';
+import { productHub } from '../../data/products';
+import SectionHeader from '../SectionHeader.astro';
+import { Badge } from '@/components/starwind/badge';
+import { Button } from '@/components/starwind/button';
+import Icon from '../icons/Icon.astro';
+import { externalLinkProps } from '../../utils/externalLink';
+
+interface Props {
+  product: ProductPage;
+  checkoutHref: string;
+}
+
+const { product, checkoutHref } = Astro.props;
+const checkoutAttrs = externalLinkProps(checkoutHref);
+
+const glanceTitle =
+  product.kind === 'tier'
+    ? `${product.name} Deadlock cheat capabilities`
+    : `${product.tier ?? product.name} for Deadlock`;
+
+const glanceDesc =
+  product.kind === 'tier'
+    ? `What ${product.name} focuses on for Deadlock before you open the full module list.`
+    : `What this utility delivers for Deadlock before you open the full feature list.`;
+
+const highlightPills = product.features.slice(0, 6);
+---
+
+<section
+  class="product-detail-section product-detail-section--center product-detail-section--centered product-at-glance border-b border-border bg-muted/10 py-12 md:py-14"
+  aria-labelledby="product-highlights-title"
+>
+  <div class="mx-auto max-w-3xl px-5 text-center">
+    <SectionHeader
+      eyebrow="At a glance"
+      title={glanceTitle}
+      desc={glanceDesc}
+      titleId="product-highlights-title"
+      headingLevel="h2"
+      titleStyle="display"
+      centered
+      class="product-at-glance__header"
+    />
+
+    <div class="product-at-glance__pills mt-8 flex flex-wrap justify-center gap-2.5">
+      {
+        highlightPills.map((feature) => (
+          <Badge
+            variant="outline"
+            size="lg"
+            class="product-at-glance__pill rounded-full border-border/90 bg-background/50 px-4 py-2 text-sm font-medium leading-snug text-foreground"
+          >
+            {feature}
+          </Badge>
+        ))
+      }
+    </div>
+
+    {
+      product.more > 0 && (
+        <p class="mt-6 text-sm leading-relaxed text-muted-foreground">
+          Plus {product.more} additional modules in the operator portal. See the full list below.
+        </p>
+      )
+    }
+
+    <div class="product-at-glance__actions mt-8 flex flex-wrap items-center justify-center gap-3">
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        class="product-at-glance__all-btn rounded-full border-border/90 bg-background/60 px-4"
+        data-scroll-target="product-features"
+        aria-label="Jump to full module list"
+      >
+        All modules
+        <Icon name="chevronDown" size={16} class="shrink-0 opacity-70" />
+      </Button>
+      <Button
+        as="a"
+        href={productHub.path}
+        variant="outline"
+        size="sm"
+        class="rounded-full border-border/90 bg-background/60 px-4"
+      >
+        Products hub
+      </Button>
+      <Button
+        as="a"
+        href="/blog/buy-guide/"
+        variant="outline"
+        size="sm"
+        class="rounded-full border-border/90 bg-background/60 px-4"
+      >
+        Buy guide
+      </Button>
+      <Button
+        as="a"
+        href={checkoutHref}
+        variant="primary"
+        size="lg"
+        class="product-at-glance__cta rounded-full px-8"
+        {...checkoutAttrs}
+      >
+        Get access
+        <Icon name="arrowRight" size={17} />
+      </Button>
+    </div>
+  </div>
+</section>

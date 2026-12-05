@@ -1,0 +1,51 @@
+---
+import Icon from './icons/Icon.astro';
+import PageHeading from './PageHeading.astro';
+import {
+  productHubToolkitCards,
+  productHubToolkitEyebrow,
+  productHubToolkitSubtitle,
+  productHubToolkitTitle,
+} from '../data/productHubToolkit';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const titleId = 'products-hub-toolkit-title';
+---
+
+<section
+  class:list={['products-hub__toolkit', className]}
+  aria-labelledby={titleId}
+>
+  <header class="products-hub__toolkit-head section-header section-header--wide mx-auto text-center">
+    <p class="section-header__eyebrow">{productHubToolkitEyebrow}</p>
+    <PageHeading title={productHubToolkitTitle} id={titleId} variant="page" class="page-heading--products-hub" />
+    <p class="section-header__subtitle products-hub__toolkit-lede">{productHubToolkitSubtitle}</p>
+  </header>
+
+  <div class="products-hub__toolkit-grid">
+    {
+      productHubToolkitCards.map((card) => (
+        <article class="products-hub__toolkit-card">
+          <header class="products-hub__toolkit-card-head">
+            <span class="products-hub__toolkit-icon" aria-hidden="true">
+              <Icon name={card.icon} size={18} class="text-primary" />
+            </span>
+            <h3 class="products-hub__toolkit-card-title">{card.title}</h3>
+          </header>
+          <ul class="products-hub__toolkit-list">
+            {card.features.map((feature) => (
+              <li class="products-hub__toolkit-item">
+                <p class="products-hub__toolkit-item-title">{feature.title}</p>
+                <p class="products-hub__toolkit-item-desc">{feature.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+</section>

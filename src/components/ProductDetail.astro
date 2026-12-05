@@ -1,0 +1,121 @@
+---
+import '../styles/product-cheat-page.css';
+import type { ProductPage } from '../data/products';
+import type { BreadcrumbItem } from '../utils/schema';
+import { productHub } from '../data/products';
+import { getRelatedBlogPostsForProduct } from '../data/blog';
+import ProductScreenshotGallery from './ProductScreenshotGallery.astro';
+import { getProductFaqs } from '../data/faq';
+import SiteFaqSection from './SiteFaqSection.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import ProductDetailHeader from './product/ProductDetailHeader.astro';
+import ProductHighlightsSection from './product/ProductHighlightsSection.astro';
+import ProductFeaturesSection from './product/ProductFeaturesSection.astro';
+import ProductDescriptionSection from './product/ProductDescriptionSection.astro';
+import ProductRelatedGuidesSection from './product/ProductRelatedGuidesSection.astro';
+import { checkoutForSlug } from '../config/checkout';
+import Icon from './icons/Icon.astro';
+import { Button } from '@/components/starwind/button';
+import { externalLinkProps } from '../utils/externalLink';
+
+interface Props {
+  product: ProductPage;
+  breadcrumbs?: BreadcrumbItem[];
+  /** SEO H1 from pageSeo; falls back to product.title in the header. */
+  heading?: string;
+}
+
+const { product, breadcrumbs, heading } = Astro.props;
+const productFaqs = getProductFaqs(product.slug, product.kind);
+const relatedPosts = getRelatedBlogPostsForProduct(product.relatedBlogSlugs, 6);
+const checkout = checkoutForSlug(product.slug);
+const checkoutAttrs = externalLinkProps(checkout);
+
+const descriptionBlocks = [
+  ...product.overview.paragraphs.map((text) => ({ type: 'p' as const, text })),
+  ...(product.about ?? []),
+  ...product.body,
+];
+
+const showDescToggle = descriptionBlocks.length > 2;
+const displayName =
+  product.kind === 'tier'
+    ? `${product.name} Deadlock cheats`
+    : product.title;
+---
+
+<div class="product-detail product-detail--storefront">
+  <section class="product-detail-hero product-detail-hero--showcase border-b border-border py-8 md:py-12">
+    <div class="mx-auto max-w-6xl px-5">
+      {breadcrumbs && <Breadcrumbs items={breadcrumbs} class="product-detail__breadcrumbs" />}
+
+      <div class="product-detail-hero__showcase product-detail-hero__card mt-6">
+        <ProductScreenshotGallery
+          images={product.images}
+          id={`gallery-${product.slug}`}
+          tierLabel={product.name}
+          badge={product.badge}
+          showcase
+        />
+
+        <div class="product-detail-hero__panel">
+          <ProductDetailHeader
+            product={product}
+            heading={heading ?? displayName}
+            class="product-detail-header--showcase"
+          />
+
+          <div class="product-detail-hero__cta-wrap">
+            <Button
+              as="a"
+              href={checkout}
+              variant="primary"
+              size="lg"
+              class="product-detail-hero__cta rounded-full px-10"
+              {...checkoutAttrs}
+            >
+              Get access
+              <Icon name="arrowRight" size={18} />
+            </Button>
+          </div>
+
+          <nav
+            class="product-detail-hero__links mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm"
+            aria-label="Related shopping links"
+          >
+            <a href="/blog/buy-guide/" class="text-primary font-medium hover:underline">Buy guide</a>
+            <span class="text-muted-foreground/50" aria-hidden="true">·</span>
+            <a href={productHub.path} class="text-primary font-medium hover:underline">All products</a>
+          </nav>
+
+          <p class="product-detail-hero__meta mt-6 text-xs text-muted-foreground md:text-sm">
+            Windows PC · Partner checkout · Instant portal access
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ProductDescriptionSection
+    overviewTitle={product.overview.title}
+    blocks={descriptionBlocks}
+    showToggle={showDescToggle}
+    centered
+  />
+
+  <ProductHighlightsSection product={product} checkoutHref={checkout} />
+
+  <ProductFeaturesSection
+    features={product.fullFeatures}
+    productName={product.kind === 'tier' ? product.name : product.tier ?? product.name}
+  />
+
+  <ProductRelatedGuidesSection posts={relatedPosts} productName={product.name} />
+
+  <SiteFaqSection
+    id="faq"
+    items={productFaqs}
+    titleId={`catalog-faq-${product.slug}`}
+    class="border-t border-border bg-muted/20"
+  />
+</div>

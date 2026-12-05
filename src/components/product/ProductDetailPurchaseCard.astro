@@ -1,0 +1,87 @@
+---
+import type { ProductPage } from '../../data/products';
+import { requirementDisplayIcon } from '../../data/sectionIcons';
+import ProductIconWell from './ProductIconWell.astro';
+import Icon from '../icons/Icon.astro';
+import { Button } from '@/components/starwind/button';
+import { externalLinkProps } from '../../utils/externalLink';
+
+interface Props {
+  product: ProductPage;
+  checkoutHref: string;
+  class?: string;
+  /** Hero showcase already has a primary Get access CTA. */
+  showCheckout?: boolean;
+}
+
+const { product, checkoutHref, class: className, showCheckout = true } = Astro.props;
+const checkoutAttrs = externalLinkProps(checkoutHref);
+const previewFeatures = product.features.slice(0, 4);
+const compatPreview = product.systemRequirements.slice(0, 4);
+
+---
+
+<div class:list={['product-detail-purchase-card', className]}>
+  <div class="product-detail-purchase-card__band">
+    <ProductIconWell name="acqPackage" iconSize={18} class="product-detail-purchase-card__band-icon" />
+    <div>
+      <p class="product-detail-purchase-card__eyebrow">Get started</p>
+      <p class="product-detail-purchase-card__band-title">Features included</p>
+    </div>
+  </div>
+
+  <ul class="product-detail-purchase-card__features">
+    {
+      previewFeatures.map((feature) => (
+        <li>
+          <Icon name="check" size={15} class="icon-app--primary shrink-0" />
+          <span>{feature}</span>
+        </li>
+      ))
+    }
+    {
+      product.more > 0 && (
+        <li class="product-detail-purchase-card__more">+{product.more} more features</li>
+      )
+    }
+  </ul>
+
+  {
+    compatPreview.length > 0 && (
+      <div class="product-detail-purchase-card__compat">
+        <p class="product-detail-purchase-card__compat-title">Compatibility</p>
+        <ul class="product-detail-purchase-card__compat-list">
+          {
+            compatPreview.map((req) => (
+              <li>
+                <ProductIconWell
+                  name={requirementDisplayIcon(req.icon)}
+                  iconSize={16}
+                  shape="circle"
+                  class="product-detail-purchase-card__compat-icon"
+                />
+                <span>{req.text}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    )
+  }
+
+  {
+    showCheckout && (
+      <Button
+        as="a"
+        href={checkoutHref}
+        variant="primary"
+        size="lg"
+        class="product-detail-purchase-card__buy w-full rounded-xl"
+        {...checkoutAttrs}
+      >
+        Get access
+        <Icon name="arrowRight" size={17} />
+      </Button>
+    )
+  }
+</div>

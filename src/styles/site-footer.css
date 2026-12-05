@@ -1,0 +1,94 @@
+.site-footer {
+  background: var(--background);
+}
+
+.site-footer__explore-card {
+  border: 1px solid color-mix(in oklch, var(--border) 92%, var(--foreground));
+  border-radius: calc(var(--radius-xl) + 4px);
+  background: color-mix(in oklch, var(--card) 90%, var(--background));
+  padding: 1.35rem 1.5rem 1.5rem;
+  box-shadow: 0 24px 56px rgb(0 0 0 / 0.28);
+}
+
+@media (min-width: 768px) {
+  .site-footer__explore-card {
+    padding: 1.75rem 2rem 2rem;
+  }
+}
+
+.site-footer__explore-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.site-footer__explore-grid {
+  margin-top: 1.25rem;
+  column-gap: 2.5rem;
+  row-gap: 2rem;
+}
+
+.site-footer__explore-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-footer__explore-list a {
+  display: inline-block;
+  padding: 0.15rem 0;
+  line-height: 1.45;
+}
+
+.site-footer__checkout {
+  margin-top: 1.5rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  box-shadow: 0 12px 36px color-mix(in oklch, var(--primary) 38%, transparent);
+}
+
+.site-footer__columns {
+  border: 1px solid color-mix(in oklch, var(--border) 88%, transparent);
+  border-radius: calc(var(--radius-xl) + 2px);
+  background: color-mix(in oklch, var(--card) 72%, var(--background));
+  padding: 1.75rem 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .site-footer__columns {
+    padding: 2rem 2.25rem;
+  }
+}
+
+.site-footer__col-heading {
+  margin: 0;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.site-footer__col-links {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.site-footer__col-links a {
+  display: inline-block;
+  padding: 0.2rem 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: color-mix(in oklch, var(--foreground) 92%, transparent);
+  transition: color 0.15s ease;
+}
+
+.site-footer__col-links a:hover {
+  color: var(--primary);
+}
+
+.site-footer__brand-name {
+  font-size: 1.125rem;
+  font-weight: 700;
+}

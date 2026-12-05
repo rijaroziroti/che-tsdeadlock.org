@@ -1,0 +1,183 @@
+---
+import type { IconName } from './icons/types';
+import Icon from './icons/Icon.astro';
+import { Badge } from '@/components/starwind/badge';
+import { Button } from '@/components/starwind/button';
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/starwind/card';
+import { externalLinkProps } from '../utils/externalLink';
+
+interface Props {
+  label: string;
+  title: string;
+  href: string;
+  buyUrl: string;
+  features: string[];
+  more?: number;
+  icon?: IconName;
+  badge?: string;
+  variant?: 'essential' | 'popular' | 'limited';
+  buyLabel?: string;
+  /** Secondary link to the on-site product detail page. */
+  showViewButton?: boolean;
+  openLabel?: string;
+  maxFeatures?: number;
+  /** Hub grid: short card title (e.g. Lite) and paragraph instead of feature bullets */
+  shortTitle?: string;
+  summary?: string;
+  layout?: 'default' | 'hub';
+  class?: string;
+}
+
+function defaultOpenLabel(title: string): string {
+  const short = title
+    .replace(/^(deadlock|deadlock)\s+/i, '')
+    .replace(/\s*[—–-]\s*.+$/, '')
+    .trim();
+  return short ? `Open ${short} →` : 'Open product page →';
+}
+
+const {
+  label,
+  title,
+  href,
+  buyUrl,
+  features,
+  more = 0,
+  icon = 'package',
+  badge,
+  variant,
+  buyLabel = 'Checkout',
+  showViewButton = true,
+  openLabel,
+  maxFeatures = 10,
+  shortTitle,
+  summary,
+  layout = 'default',
+  class: className,
+} = Astro.props;
+
+const isHub = layout === 'hub';
+const cardTitle = shortTitle ?? title;
+const detailsLabel = openLabel ?? (isHub ? 'Details →' : undefined);
+
+const buyLink = externalLinkProps(buyUrl);
+const displayFeatures = features.slice(0, maxFeatures);
+const openCta = detailsLabel ?? defaultOpenLabel(title);
+
+const statusBadgeIcon = (text: string): IconName => {
+  if (/limited/i.test(text)) return 'alert';
+  if (/private/i.test(label)) return 'shieldCheck';
+  return 'circleCheck';
+};
+---
+
+<Card
+  class:list={[
+    'catalog-card group flex h-full flex-col',
+    variant === 'popular' && isHub && 'catalog-card--popular',
+    isHub && 'catalog-card--hub-pop',
+    className,
+  ]}
+>
+  <CardHeader class="catalog-card__header space-y-2.5">
+    {
+      isHub ? (
+        <a
+          href={href}
+          class="catalog-card__corner-link"
+          aria-label={openCta}
+        >
+          <Icon name="arrowUpRight" size={18} aria-hidden="true" />
+        </a>
+      ) : null
+    }
+    <div class="catalog-card__badges flex flex-wrap items-center gap-1.5">
+      <Badge tone="primary" appearance="outline" size="sm" class="catalog-card__badge catalog-card__badge--category gap-1 uppercase tracking-wide">
+        <Icon name={icon} size={12} class="shrink-0" />
+        {label}
+      </Badge>
+      {
+        badge && !(isHub && /available/i.test(badge)) && (
+          <Badge
+            tone={/limited/i.test(badge) ? 'warning' : 'success'}
+            appearance="soft"
+            size="sm"
+            class="catalog-card__badge gap-1"
+          >
+            <Icon name={statusBadgeIcon(badge)} size={12} class="shrink-0" />
+            {badge}
+          </Badge>
+        )
+      }
+      {variant === 'popular' && (
+        <Badge tone="primary" appearance="solid" size="sm" class:list={['catalog-card__badge gap-1', isHub && 'ml-auto uppercase tracking-wide']}>
+          <Icon name="zap" size={12} class="shrink-0" />
+          Popular
+        </Badge>
+      )}
+      {
+        variant === 'limited' && !badge?.toLowerCase().includes('limited') && (
+          <Badge tone="warning" appearance="outline" size="sm" class="catalog-card__badge gap-1">
+            <Icon name="alert" size={12} class="shrink-0" />
+            Limited
+          </Badge>
+        )
+      }
+    </div>
+    <CardTitle class:list={['catalog-card__title leading-snug', isHub ? 'text-2xl font-bold normal-case' : 'text-lg normal-case']}>
+      <a href={href} class="hover:text-primary">{cardTitle}</a>
+    </CardTitle>
+  </CardHeader>
+  <CardContent class="flex-1">
+    {
+      isHub && summary ? (
+        <p class="catalog-card__summary text-sm leading-relaxed text-muted-foreground">{summary}</p>
+      ) : (
+        <ul class="space-y-2 text-sm text-muted-foreground">
+          {displayFeatures.map((feature) => (
+            <li class="flex items-start gap-2">
+              <Icon name="check" size={14} class="mt-0.5 shrink-0" />
+              <span>{feature}</span>
+            </li>
+          ))}
+          {more > 0 && <li class="text-xs text-muted-foreground">+{more} more features</li>}
+        </ul>
+      )
+    }
+  </CardContent>
+  <CardFooter class="catalog-card__footer">
+    <Button
+      as="a"
+      href={buyUrl}
+      variant="primary"
+      size={isHub ? 'lg' : 'sm'}
+      class:list={[
+        'catalog-card__footer-btn catalog-card__footer-btn--checkout',
+        isHub && 'rounded-xl',
+      ]}
+      {...buyLink}
+    >
+      {buyLabel}
+      <Icon name="arrowRight" size={17} />
+    </Button>
+    {
+      showViewButton ? (
+        <Button
+          as="a"
+          href={href}
+          variant="ghost"
+          size="sm"
+          class="catalog-card__footer-btn catalog-card__footer-btn--open catalog-card__footer-btn--details"
+        >
+          {openCta}
+        </Button>
+      ) : null
+    }
+  </CardFooter>
+</Card>

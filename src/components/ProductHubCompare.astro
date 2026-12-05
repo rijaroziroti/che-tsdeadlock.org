@@ -1,0 +1,89 @@
+---
+import { productHubCompareSections, productHubIntroHtml } from '../data/productHubCompare';
+
+interface Props {
+  titleId?: string;
+  class?: string;
+}
+
+const { titleId = 'products-compare', class: className } = Astro.props;
+
+/** First blocks visible; remainder behind “Show more”. */
+const INITIAL_VISIBLE = 3;
+const initialSections = productHubCompareSections.slice(0, INITIAL_VISIBLE);
+const moreSections = productHubCompareSections.slice(INITIAL_VISIBLE);
+const hasMore = moreSections.length > 0;
+---
+
+<section
+  id="compare-tiers"
+  class:list={['products-hub__compare', className]}
+  aria-labelledby={titleId}
+  data-products-compare
+>
+  <h2 id={titleId} class="products-hub__compare-title products-hub__compare-title--primary">
+    Buy and compare Deadlock cheats: tiers, ESP, scripts, and utilities
+  </h2>
+  <div class="products-hub__compare-intro prose prose-sm dark:prose-invert max-w-none text-muted-foreground" set:html={productHubIntroHtml} />
+  <div class="products-hub__compare-sections">
+    {
+      initialSections.map((block) => (
+        <article class="products-hub__compare-block">
+          <h3 class="products-hub__compare-heading heading-highlight">{block.heading}</h3>
+          <div class="prose prose-sm dark:prose-invert max-w-none text-muted-foreground" set:html={block.html} />
+        </article>
+      ))
+    }
+    {
+      hasMore && (
+        <div id="products-compare-more" class="products-hub__compare-more" data-compare-more hidden>
+          {moreSections.map((block) => (
+            <article class="products-hub__compare-block">
+              <h3 class="products-hub__compare-heading heading-highlight">{block.heading}</h3>
+              <div class="prose prose-sm dark:prose-invert max-w-none text-muted-foreground" set:html={block.html} />
+            </article>
+          ))}
+        </div>
+      )
+    }
+  </div>
+  {
+    hasMore && (
+      <button
+        type="button"
+        class="products-hub__compare-toggle"
+        data-compare-toggle
+        aria-expanded="false"
+        aria-controls="products-compare-more"
+      >
+        Show more comparisons
+      </button>
+    )
+  }
+</section>
+
+{
+  hasMore && (
+    <script>
+      const initCompareToggle = () => {
+        document.querySelectorAll('[data-products-compare]').forEach((section) => {
+          const toggle = section.querySelector<HTMLButtonElement>('[data-compare-toggle]');
+          const more = section.querySelector<HTMLElement>('[data-compare-more]');
+          if (!toggle || !more || toggle.dataset.bound === 'true') return;
+          toggle.dataset.bound = 'true';
+
+          toggle.addEventListener('click', () => {
+            const expanded = toggle.getAttribute('aria-expanded') === 'true';
+            const next = !expanded;
+            toggle.setAttribute('aria-expanded', next ? 'true' : 'false');
+            more.hidden = !next;
+            toggle.textContent = next ? 'Show fewer comparisons' : 'Show more comparisons';
+          });
+        });
+      };
+
+      initCompareToggle();
+      document.addEventListener('astro:after-swap', initCompareToggle);
+    </script>
+  )
+}

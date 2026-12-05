@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t } from '../i18n';
+import { resolvePageSeo } from '../config/seo';
+import { getPageSeoEntry } from '../config/pageSeo';
+import LegalPage from '../components/LegalPage.astro';
+import SiteEmblem from '../components/SiteEmblem.astro';
+import { breadcrumbSchema, organizationSchema, webPageSchema } from '../utils/schema';
+
+const seo = resolvePageSeo('/brand/');
+const seoEntry = getPageSeoEntry('/brand/');
+const content = t.legalPages.brand;
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  jsonLd={[
+    organizationSchema(),
+    webPageSchema({
+      name: seoEntry?.h1 ?? content.title,
+      description: content.description,
+      url: '/brand/',
+    }),
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Brand', path: '/brand/' },
+    ]),
+  ]}
+>
+  <LegalPage
+    title={seoEntry?.h1 ?? content.title}
+    description={content.description}
+    breadcrumbLabel="Brand"
+    sections={content.sections}
+  >
+    <div slot="after-header" class="brand-kit-emblem mx-auto mt-8 flex max-w-md flex-col items-center gap-4 text-center">
+      <SiteEmblem size="hero" loading="eager" />
+      <p class="text-sm text-muted-foreground">
+        Official DEADLOCK wordmark for citations, forum headers, and partner pages. Use{' '}
+        <code class="text-foreground">object-fit: contain</code> — do not crop, stretch, or recolor the gradient type.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="/brand/deadlock-wordmark-source.png"
+          class="text-sm font-semibold text-primary hover:underline"
+          download="deadlock-wordmark-source.png"
+        >
+          Download wordmark (PNG)
+        </a>
+        <a
+          href="/brand/deadlock-mark-source.png"
+          class="text-sm font-semibold text-primary hover:underline"
+          download="deadlock-emblem-source.png"
+        >
+          Download navbar emblem (PNG)
+        </a>
+      </div>
+    </div>
+  </LegalPage>
+</BaseLayout>

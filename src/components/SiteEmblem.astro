@@ -1,0 +1,47 @@
+---
+import { SITE_LOGO, SITE_LOGO_ASPECT } from '../config/site';
+import { t } from '../i18n';
+
+type EmblemSize = 'sm' | 'md' | 'lg' | 'xl' | 'hero';
+
+/** Display height hints — width grows with mark aspect ratio. */
+const MARK_HEIGHT_PX: Record<EmblemSize, number> = {
+  sm: 28,
+  md: 36,
+  lg: 44,
+  xl: 56,
+  hero: 72,
+};
+
+interface Props {
+  size?: EmblemSize;
+  class?: string;
+  alt?: string;
+  /** When true, alt is empty and image is aria-hidden (decorative next to visible text). */
+  decorative?: boolean;
+  loading?: 'lazy' | 'eager';
+}
+
+const {
+  size = 'md',
+  class: className,
+  decorative = false,
+  loading = 'lazy',
+  alt: altOverride,
+} = Astro.props;
+
+const heightPx = MARK_HEIGHT_PX[size];
+const alt = decorative ? '' : (altOverride ?? `${t.site.name} — Deadlock logo`);
+const widthPx = Math.round(heightPx * SITE_LOGO_ASPECT);
+---
+
+<img
+  src={SITE_LOGO}
+  alt={alt}
+  width={widthPx}
+  height={heightPx}
+  class:list={['site-emblem', `site-emblem--${size}`, className]}
+  loading={loading}
+  decoding="async"
+  {...(decorative ? { 'aria-hidden': 'true' } : {})}
+/>

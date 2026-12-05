@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/icons/Icon.astro';
+import { Button } from '@/components/starwind/button';
+import { ROUTES } from '../utils/path';
+import { checkoutPath } from '../config/checkout';
+import { externalLinkProps } from '../utils/externalLink';
+import PageHeading from '../components/PageHeading.astro';
+import { getPageH1, getPageSeoEntry } from '../config/pageSeo';
+import { resolvePageSeo } from '../config/seo';
+
+const checkout = checkoutPath('deadlock');
+const checkoutAttrs = externalLinkProps(checkout);
+const seo = resolvePageSeo('/404/');
+const pageH1 = getPageH1('/404/', 'Page Not Found: Back to Deadlock Cheats');
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  noindex={true}
+>
+  <section class="py-16 md:py-24">
+    <div class="mx-auto max-w-lg px-5 text-center">
+      <p class="text-sm font-semibold uppercase tracking-wider text-primary">404</p>
+      <PageHeading
+        title={pageH1}
+        variant="page"
+        class="mt-3"
+      />
+      <p class="mt-4 text-muted-foreground">
+        That link is gone or moved. Head home, check status, or browse Lite, Pro, and utilities.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+        <Button as="a" href={ROUTES.home} variant="primary">
+          Back to home
+          <Icon name="arrowRight" size={17} />
+        </Button>
+        <Button as="a" href={checkout} variant="primary" {...checkoutAttrs}>Get access</Button>
+        <Button as="a" href={ROUTES.products} variant="outline">Browse products</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
