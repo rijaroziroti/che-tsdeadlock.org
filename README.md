@@ -4,7 +4,7 @@ Static marketing site for **Deadlock** PC cheats — built with [Astro](https://
 
 **Canonical domain:** `https://cheatsdeadlock.org`
 
-Deadlock / Deadlock-focused site only — no other game titles in product copy.
+Deadlock-focused site only — no other game titles in product copy.
 
 ## Develop
 
@@ -22,7 +22,7 @@ npm run build
 
 ## Course submission (≤100 MB per file)
 
-Zip **this folder only** (`cheatsdeadlock.org`). Do **not** include sibling game folders from `Downloads/`. Exclude `node_modules/`, `dist/`, and `.git/` (recipients run `npm install` then `npm run build:lean`).
+Zip **this folder** (`che-tsdeadlock.org-main`). Do **not** include sibling game folders from `Downloads/`. Exclude `node_modules/`, `dist/`, and `.git/` (recipients run `npm install` then `npm run build:lean`).
 
 ```bash
 npm run submission:size
